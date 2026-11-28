@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { api, tokens } from "@/lib/api";
-import { useApp, User } from "@/lib/store";
+import { can, useApp, User } from "@/lib/store";
 import { Button, Field, Input } from "@/components/ui";
 
 const schema = z.object({ username: z.string().min(1, "Enter your username"), password: z.string().min(1, "Enter your password") });
@@ -23,7 +23,9 @@ export default function Login() {
       const d = await api<{ access: string; refresh: string; user: User }>("/auth/login/", { method: "POST", body: v });
       tokens.set(d.access, d.refresh);
       setUser(d.user);
-      router.replace("/dashboard");
+      const home = [["dashboard.view", "/dashboard"], ["frontdesk.view", "/front-desk"], ["reservations.view", "/reservations"], ["rooms.view", "/rooms"], ["housekeeping.view", "/housekeeping"]]
+        .find(([perm]) => can(d.user, perm));
+      router.replace(home ? home[1] : "/dashboard");
     } catch (e) {
       setError((e as Error).message === "No active account found with the given credentials" ? "Wrong username or password." : (e as Error).message);
     }
