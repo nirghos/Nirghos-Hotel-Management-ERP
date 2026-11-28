@@ -11,6 +11,11 @@
    and in the WSGI file: `import sys; sys.path.insert(0, '/home/<user>/Nirghos-Hotel-Management-ERP/BE')`
    `os.environ['DJANGO_SETTINGS_MODULE']='config.settings'` then `from config.wsgi import application`.
    Static mapping: `/static/` -> `.../BE/staticfiles`.
-6. Reload. Check `https://<user>.pythonanywhere.com/` returns `{"status":"ok"}` and `/api/docs/` loads.
-7. Frontend: set `NEXT_PUBLIC_API_URL=https://<user>.pythonanywhere.com/api/v1` and deploy FE (Vercel/Netlify).
+6. Reload. Check `https://nirghos.pythonanywhere.com/hotel/` returns `{"status":"ok"}` and `/api/docs/` loads.
+7. Frontend: set `NEXT_PUBLIC_API_URL=https://nirghos.pythonanywhere.com/hotel/api/v1` and deploy FE (Vercel/Netlify).
 8. **Change the demo admin password** (`admin` / `Admin@12345`) immediately; never commit `.env`.
+
+## Current live setup (shared web app)
+Mounted in the shared WSGI file as `Project("hotel-erp", BASE + "/hotel-erp/BE", "config.settings", prefix="/hotel", isolate_env=True)`.
+Live API: https://nirghos.pythonanywhere.com/hotel/api/v1/  | Docs: https://nirghos.pythonanywhere.com/hotel/api/docs/
+Uses SQLite (`BE/db.sqlite3`) on the server and a server-only `BE/.env`. After changing code: upload files, then Web tab -> Reload.
