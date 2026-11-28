@@ -42,3 +42,10 @@ h1, h2, h3, .font-display { font-family: var(--font-jakarta), var(--font-inter),
 
 .scroll-thin::-webkit-scrollbar { height: 8px; width: 8px; }
 .scroll-thin::-webkit-scrollbar-thumb { background: #d5dce1; border-radius: 8px; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  article.invoice { border: none !important; box-shadow: none !important; }
+}

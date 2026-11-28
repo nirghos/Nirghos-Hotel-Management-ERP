@@ -11,11 +11,16 @@ from apps.reservations import services
 from apps.rooms.models import Room, RoomType
 from apps.tenants.models import Tenant
 
+_ALL = ["dashboard.*", "reservations.*", "rooms.*", "guests.*", "frontdesk.*", "housekeeping.*", "properties.*", "reports.*",
+        "restaurant.*", "inventory.*", "purchase.*", "finance.*", "invoices.*", "hr.*", "maintenance.*", "marketing.*"]
 ROLES = {
     "Owner": ["*"],
-    "Manager": ["dashboard.*", "reservations.*", "rooms.*", "guests.*", "frontdesk.*", "housekeeping.*", "properties.view", "reports.*"],
-    "Receptionist": ["dashboard.view", "reservations.*", "guests.*", "frontdesk.*", "rooms.view", "housekeeping.view"],
-    "Housekeeping": ["housekeeping.*", "rooms.view"],
+    "Manager": _ALL,
+    "Receptionist": ["dashboard.view", "reservations.*", "guests.*", "frontdesk.*", "rooms.view", "housekeeping.view", "properties.view",
+                     "invoices.*", "restaurant.view", "restaurant.create", "restaurant.update", "marketing.view"],
+    "Housekeeping": ["housekeeping.*", "rooms.view", "properties.view", "maintenance.view", "maintenance.create"],
+    "Accountant": ["dashboard.view", "finance.*", "invoices.*", "purchase.view", "purchase.pay", "reports.*", "hr.view", "properties.view", "reservations.view"],
+    "Restaurant": ["restaurant.*", "inventory.view", "properties.view"],
 }
 
 

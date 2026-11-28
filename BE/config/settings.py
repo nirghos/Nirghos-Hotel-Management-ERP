@@ -59,6 +59,14 @@ INSTALLED_APPS = [
     "apps.reservations",
     "apps.housekeeping",
     "apps.reports",
+    "apps.restaurant",
+    "apps.inventory",
+    "apps.purchase",
+    "apps.accounting",
+    "apps.invoices",
+    "apps.hr",
+    "apps.maintenance",
+    "apps.marketing",
 ]
 
 MIDDLEWARE = [

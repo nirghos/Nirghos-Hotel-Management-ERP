@@ -3,7 +3,7 @@ from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import F, Q
 from django.utils import timezone
 from rest_framework.exceptions import ValidationError
 
@@ -122,6 +122,15 @@ def create_reservation(user, prop, data):
             tenant=tenant, reservation=res, room=room, rate=rate, check_in_date=ci, check_out_date=co,
             tax_percent=tax_percent_for(prop.id, rate))
     recompute(res)
+    if data.get("coupon"):
+        from apps.marketing.models import Coupon
+        from apps.marketing.views import coupon_discount
+        coupon, disc = coupon_discount(tenant.id, data["coupon"], res.room_total - res.discount)
+        res.discount = min(res.discount + disc, res.room_total)
+        recompute(res)
+        Coupon.objects.filter(pk=coupon.pk).update(used_count=F("used_count") + 1)
+        res.notes = (res.notes + f" Coupon {coupon.code}").strip()
+        res.save(update_fields=["notes"])
     adv = money(data.get("advance_amount", 0))
     if adv > 0:
         FolioEntry.objects.create(tenant=tenant, reservation=res, kind="payment", category="advance",

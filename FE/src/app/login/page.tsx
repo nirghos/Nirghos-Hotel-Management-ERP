@@ -23,7 +23,7 @@ export default function Login() {
       const d = await api<{ access: string; refresh: string; user: User }>("/auth/login/", { method: "POST", body: v });
       tokens.set(d.access, d.refresh);
       setUser(d.user);
-      const home = [["dashboard.view", "/dashboard"], ["frontdesk.view", "/front-desk"], ["reservations.view", "/reservations"], ["rooms.view", "/rooms"], ["housekeeping.view", "/housekeeping"]]
+      const home = [["dashboard.view", "/dashboard"], ["frontdesk.view", "/front-desk"], ["reservations.view", "/reservations"], ["rooms.view", "/rooms"], ["housekeeping.view", "/housekeeping"], ["restaurant.view", "/restaurant"], ["finance.view", "/finance"]]
         .find(([perm]) => can(d.user, perm));
       router.replace(home ? home[1] : "/dashboard");
     } catch (e) {

@@ -59,6 +59,7 @@ class ReservationCreateSerializer(serializers.Serializer):
     discount = serializers.DecimalField(max_digits=12, decimal_places=2, min_value=0, default=0)
     notes = serializers.CharField(required=False, allow_blank=True)
     rooms = RoomItem(many=True)
+    coupon = serializers.CharField(required=False, allow_blank=True, default="")
     advance_amount = serializers.DecimalField(max_digits=12, decimal_places=2, min_value=0, default=0)
     advance_method = serializers.CharField(required=False, default="cash")
 

@@ -21,7 +21,7 @@ function Wizard() {
   const [guestId, setGuestId] = useState<number | null>(null);
   const [gSearch, setGSearch] = useState("");
   const [newGuest, setNewGuest] = useState({ name: "", phone: "" });
-  const [form, setForm] = useState({ adults: 2, children: 0, source: "walk_in", discount: 0, advance: 0, method: "cash", notes: "" });
+  const [form, setForm] = useState({ adults: 2, children: 0, source: "walk_in", discount: 0, advance: 0, method: "cash", notes: "", coupon: "" });
   const valid = co > ci;
 
   const avail = useQuery({
@@ -42,7 +42,7 @@ function Wizard() {
       property: propertyId, check_in_date: ci, check_out_date: co, adults: form.adults, children: form.children, source: form.source,
       discount: form.discount || 0, notes: form.notes, rooms: picked.map((room) => ({ room })),
       guest: guestId, new_guest: guestId ? undefined : newGuest,
-      advance_amount: form.advance || 0, advance_method: form.method } }),
+      coupon: form.coupon.trim(), advance_amount: form.advance || 0, advance_method: form.method } }),
     onSuccess: (r) => { toast.ok(`Reservation ${r.code} confirmed`); router.push(`/reservations/${r.id}`); },
     onError: (e: Error) => toast.err(e.message),
   });
@@ -112,8 +112,9 @@ function Wizard() {
 
           <Card className="p-5">
             <h3 className="font-display mb-4 font-bold">4 · Payment & notes</h3>
-            <div className="grid gap-4 sm:grid-cols-4">
+            <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
               <Field label="Source"><Select value={form.source} onChange={(e) => setForm({ ...form, source: e.target.value })}>{Object.entries(SOURCES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select></Field>
+              <Field label="Coupon code" hint="Checked when you confirm"><Input value={form.coupon} onChange={(e) => setForm({ ...form, coupon: e.target.value.toUpperCase() })} /></Field>
               <Field label="Discount (₹)"><Input type="number" min={0} value={form.discount} onChange={(e) => setForm({ ...form, discount: Number(e.target.value) })} /></Field>
               <Field label="Advance (₹)"><Input type="number" min={0} value={form.advance} onChange={(e) => setForm({ ...form, advance: Number(e.target.value) })} /></Field>
               <Field label="Method"><Select value={form.method} onChange={(e) => setForm({ ...form, method: e.target.value })}>{["cash", "upi", "card", "bank"].map((m) => <option key={m}>{m}</option>)}</Select></Field>

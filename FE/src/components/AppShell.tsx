@@ -1,8 +1,8 @@
 "use client";
 import clsx from "clsx";
 import {
-  BedDouble, CalendarDays, ClipboardList, ConciergeBell, LayoutDashboard, LogOut, Menu, Sparkles, Users, X,
-  UtensilsCrossed, Boxes, ShoppingCart, Landmark, Receipt, UserCog, Wrench, Megaphone, BarChart3, Settings, Lock,
+  BedDouble, CalendarDays, ConciergeBell, LayoutDashboard, LogOut, Menu, Sparkles, Users, X,
+  UtensilsCrossed, Boxes, ShoppingCart, Landmark, Receipt, UserCog, Wrench, Megaphone, BarChart3, Settings,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -19,11 +19,16 @@ const NAV = [
   { href: "/rooms", label: "Rooms", icon: BedDouble, perm: "rooms.view" },
   { href: "/guests", label: "Guests", icon: Users, perm: "guests.view" },
   { href: "/housekeeping", label: "Housekeeping", icon: Sparkles, perm: "housekeeping.view" },
-];
-const SOON = [
-  { label: "Restaurant & POS", icon: UtensilsCrossed }, { label: "Inventory", icon: Boxes }, { label: "Purchase", icon: ShoppingCart },
-  { label: "Finance", icon: Landmark }, { label: "Invoices", icon: Receipt }, { label: "Employees", icon: UserCog },
-  { label: "Maintenance", icon: Wrench }, { label: "Marketing", icon: Megaphone }, { label: "Reports", icon: BarChart3 }, { label: "Settings", icon: Settings },
+  { href: "/restaurant", label: "Restaurant & POS", icon: UtensilsCrossed, perm: "restaurant.view" },
+  { href: "/inventory", label: "Inventory", icon: Boxes, perm: "inventory.view" },
+  { href: "/purchase", label: "Purchase", icon: ShoppingCart, perm: "purchase.view" },
+  { href: "/finance", label: "Finance", icon: Landmark, perm: "finance.view" },
+  { href: "/invoices", label: "Invoices", icon: Receipt, perm: "invoices.view" },
+  { href: "/employees", label: "Employees", icon: UserCog, perm: "hr.view" },
+  { href: "/maintenance", label: "Maintenance", icon: Wrench, perm: "maintenance.view" },
+  { href: "/marketing", label: "Marketing", icon: Megaphone, perm: "marketing.view" },
+  { href: "/reports", label: "Reports", icon: BarChart3, perm: "reports.view" },
+  { href: "/settings", label: "Settings", icon: Settings, perm: "properties.update" },
 ];
 
 function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
@@ -39,7 +44,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <div className="text-[11px] font-medium text-muted">Hotel Management ERP</div>
         </div>
       </Link>
-      <div className="space-y-1">
+      <div className="scroll-thin min-h-0 flex-1 space-y-1 overflow-y-auto">
         {NAV.filter((n) => can(user, n.perm)).map((n) => {
           const active = path === n.href || path.startsWith(n.href + "/");
           return (
@@ -50,14 +55,6 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             </Link>
           );
         })}
-      </div>
-      <div className="mb-2 mt-7 px-4 text-[11px] font-bold uppercase tracking-wider text-muted/70">Coming next</div>
-      <div className="scroll-thin flex-1 space-y-0.5 overflow-y-auto">
-        {SOON.map((n) => (
-          <div key={n.label} className="flex cursor-not-allowed items-center gap-3 rounded-xl px-4 py-2 text-sm text-muted/60" title="This module is on the roadmap">
-            <n.icon className="h-4 w-4" />{n.label}<Lock className="ml-auto h-3 w-3" />
-          </div>
-        ))}
       </div>
     </nav>
   );
@@ -90,7 +87,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen">
-      <aside className="sticky top-0 hidden h-screen w-[270px] shrink-0 border-r border-line bg-white lg:block"><Sidebar /></aside>
+      <aside className="no-print sticky top-0 hidden h-screen w-[270px] shrink-0 border-r border-line bg-white lg:block"><Sidebar /></aside>
       {open && (
         <div className="fixed inset-0 z-40 lg:hidden">
           <div className="absolute inset-0 bg-navy/40" onClick={() => setOpen(false)} />
@@ -98,7 +95,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
       <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-line bg-white/90 px-4 py-3 backdrop-blur md:px-8">
+        <header className="no-print sticky top-0 z-30 flex items-center gap-3 border-b border-line bg-white/90 px-4 py-3 backdrop-blur md:px-8">
           <button className="rounded-lg p-2 hover:bg-canvas lg:hidden" onClick={() => setOpen((o) => !o)} aria-label="Menu">
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
