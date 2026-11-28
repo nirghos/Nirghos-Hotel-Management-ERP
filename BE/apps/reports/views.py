@@ -59,10 +59,11 @@ def dashboard(request):
         sold = _rooms_sold(t, prop, d)
         sold_n = sold.count()
         room_rev = sum((x.rate for x in sold), Decimal("0"))
+        # history is measured against the full room inventory so past days never exceed 100%
         series.append({"date": d, "revenue": revenue(d, d), "rooms_sold": sold_n,
-                       "occupancy": round(sold_n / sellable * 100, 1) if sellable else 0,
+                       "occupancy": min(round(sold_n / total * 100, 1), 100) if total else 0,
                        "adr": round(room_rev / sold_n, 2) if sold_n else 0,
-                       "revpar": round(room_rev / sellable, 2) if sellable else 0})
+                       "revpar": round(room_rev / total, 2) if total else 0})
         d += timedelta(days=1)
     today_row = next((s for s in series if s["date"] == today), None) or {"adr": 0, "revpar": 0}
 
